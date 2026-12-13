@@ -1,0 +1,17 @@
+name: first-api-fastapi
+services:
+  postgres:
+    image: postgres:18
+    container_name: fastapi-postreges
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "${POSTGRES_PORT}:5432"
+    volumes:
+      - postgress_data:/var/lib/postgresql
+
+volumes:
+  postgress_data:

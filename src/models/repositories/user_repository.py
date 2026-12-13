@@ -13,7 +13,7 @@ class UsersRepository(IUsersRepository):
             await db.session.execute(query)
             await db.session.commit()
 
-    async def get_user_by_name(self, user_name: str) -> None:
+    async def get_user_by_name(self, user_name: str) -> list[Users]:
         async with DBConnectionHandler() as db:
             query = select(Users).where(Users.user_name == user_name)
 

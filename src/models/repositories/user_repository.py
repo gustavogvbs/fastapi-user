@@ -3,8 +3,10 @@ from sqlalchemy import delete, insert, select
 from src.models.entities.users import Users
 from src.models.settings.connection_handler import DBConnectionHandler
 
+from .interfaces.user_repository import IUsersRepository
 
-class UsersRepository:
+
+class UsersRepository(IUsersRepository):
     async def insert_users(self, user_infos: dict) -> None:
         async with DBConnectionHandler() as db:
             query = insert(Users).values(**user_infos)

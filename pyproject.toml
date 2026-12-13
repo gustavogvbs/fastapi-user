@@ -9,3 +9,6 @@ py-version = "3.12"
 
 [tool.pylint.format]
 max-line-length = 100
+
+[tool.ruff.lint]
+ignore = ["TRY002"]

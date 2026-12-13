@@ -1,13 +1,16 @@
-from sqlalchemy import Column, DateTime, Integer, String, Table
+from datetime import datetime
 
-from src.models.settings.metadata import metadata
+from sqlalchemy import DateTime, Integer, String, func
+from sqlalchemy.orm import Mapped, mapped_column
 
-Users = Table(
-    "users",
-    metadata,
-    Column("id", Integer, primary_key=True),
-    Column("user_name", String, nullable=True),
-    Column("age", Integer),
-    Column("uf", String(2)),
-    Column("created_at", DateTime),
-)
+from src.models.settings.base import Base
+
+
+class Users(Base):
+    __tablename__ = "users"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_name: Mapped[str] = mapped_column(String, nullable=True)
+    age: Mapped[int] = mapped_column(Integer)
+    uf: Mapped[str] = mapped_column(String(2))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

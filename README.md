@@ -64,7 +64,7 @@ Rota → View → Controller → Repositório → Banco de dados
 ```
 fastapi-user/
 ├── init/
-│   └── schema.sql                # Schema do banco de dados
+│   └── schema.sql                # Schema de referência da estrutura do banco
 ├── src/
 │   ├── controllers/              # Casos de uso (register, finder, deleter) + testes
 │   │   └── interfaces/
@@ -133,8 +133,6 @@ POSTGRES_DB=nome_do_banco
 POSTGRES_PORT=5432
 ```
 
-> `<Se a aplicação usar outras variáveis, liste aqui>`
-
 ### 5. Suba o banco de dados com Docker
 
 ```bash
@@ -143,7 +141,25 @@ docker compose up -d
 
 Isso inicia um container PostgreSQL 18 na porta definida em `POSTGRES_PORT`, com os dados persistidos em um volume Docker.
 
-> `<Explique como o schema de init/schema.sql é aplicado: automaticamente ou manualmente>`
+### 6. Crie as tabelas (manual)
+
+O arquivo `init/schema.sql` define a estrutura do banco e **não é executado automaticamente**. Rode-o manualmente com o banco já no ar:
+
+**Linux / macOS / WSL / Git Bash**
+
+```bash
+docker compose exec -T postgres psql -U <POSTGRES_USER> -d <POSTGRES_DB> < init/schema.sql
+```
+
+**Windows (PowerShell)**
+
+```powershell
+Get-Content init/schema.sql | docker compose exec -T postgres psql -U <POSTGRES_USER> -d <POSTGRES_DB>
+```
+
+Substitua `<POSTGRES_USER>` e `<POSTGRES_DB>` pelos valores do seu `.env`.
+
+Se preferir, execute o conteúdo do arquivo em qualquer cliente SQL (DBeaver, pgAdmin etc.) conectado ao banco.
 
 Para parar o banco:
 
@@ -151,7 +167,7 @@ Para parar o banco:
 docker compose down
 ```
 
-### 6. Inicie a API
+### 7. Inicie a API
 
 ```bash
 python run.py

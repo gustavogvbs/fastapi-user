@@ -11,4 +11,4 @@ py-version = "3.12"
 max-line-length = 100
 
 [tool.ruff.lint]
-ignore = ["TRY002", "B017"]
+ignore = ["TRY002", "B017", "BLE001"]

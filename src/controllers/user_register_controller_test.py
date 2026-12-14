@@ -1,5 +1,7 @@
 import pytest
 
+from src.errors.error_types.http_bad_request import HttpBadRequestError
+
 from .user_register_controller import UserRegisterController
 
 
@@ -30,7 +32,7 @@ async def test_register_user_with_age_error():
     controller = UserRegisterController(users_repository=repo)
     user_data = {"user_name": "NewUser", "age": 121, "uf": "SP"}
 
-    with pytest.raises(Exception, match="Idade invalida para cadastro!"):
+    with pytest.raises(HttpBadRequestError, match="Idade invalida para cadastro!"):
         await controller.register_user(user_data=user_data)
 
 
@@ -40,5 +42,5 @@ async def test_register_user_with_uf_error():
     controller = UserRegisterController(users_repository=repo)
     user_data = {"user_name": "NewUser", "age": 18, "uf": "BA"}
 
-    with pytest.raises(Exception, match="Estado invalido para cadastro!"):
+    with pytest.raises(HttpBadRequestError, match="Estado invalido para cadastro!"):
         await controller.register_user(user_data=user_data)

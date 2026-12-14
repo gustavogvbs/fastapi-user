@@ -1,3 +1,4 @@
+from src.errors.error_types.http_bad_request import HttpBadRequestError
 from src.models.repositories.interfaces.user_repository import IUsersRepository
 
 from .interfaces.user_register_controller import IUserRegisterController
@@ -18,10 +19,10 @@ class UserRegisterController(IUserRegisterController):
         uf = user_data["uf"].upper()
 
         if uf not in ["MG", "SP", "PR", "SC"]:
-            raise Exception("Estado invalido para cadastro!")
+            raise HttpBadRequestError("Estado invalido para cadastro!")
 
         if age < 0 or age > 120:
-            raise Exception("Idade invalida para cadastro!")
+            raise HttpBadRequestError("Idade invalida para cadastro!")
 
     async def __registry_user(self, user_data: dict) -> None:
         await self.__repository.insert_users(user_infos=user_data)

@@ -223,10 +223,6 @@ pylint src
 isort .
 ```
 
-## 📄 Licença
-
-`<Defina a licença do projeto>`
-
 ## 👤 Autor
 
 **Gustavo Vilas Bôas Silva**
